@@ -1,5 +1,6 @@
 package com.example.desafio;
 
+import com.example.desafio.src.adapters.out.persistence.bankAccount.BankAccountTransactionRepository;
 import com.example.desafio.src.shared.dto.BankAccountTransactionDTO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -12,7 +13,9 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.OffsetDateTime;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -70,5 +73,30 @@ public class BankAccountTest {
         mockMvc.perform(
                 post("/transacao")
         ).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void deleteBankAccountTransaction() throws Exception {
+        BankAccountTransactionDTO transactionDTO = new BankAccountTransactionDTO();
+        transactionDTO.setValue(100.0);
+        transactionDTO.setDate(OffsetDateTime.now().minusDays(1));
+
+        BankAccountTransactionRepository repository = new BankAccountTransactionRepository();
+        repository.store(transactionDTO);
+
+        mockMvc.perform(delete("/transacao"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void deleteBankAccountTransactionUnitTest() throws Exception {
+        BankAccountTransactionDTO transactionDTO = new BankAccountTransactionDTO();
+        transactionDTO.setValue(100.0);
+        transactionDTO.setDate(OffsetDateTime.now().minusDays(1));
+
+        BankAccountTransactionRepository repository = new BankAccountTransactionRepository();
+        repository.store(transactionDTO);
+        repository.delete();
+        assertTrue(repository.getAll().isEmpty());
     }
 }

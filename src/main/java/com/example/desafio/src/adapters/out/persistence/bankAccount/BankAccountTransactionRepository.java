@@ -20,4 +20,12 @@ public class BankAccountTransactionRepository implements IBankAccountTransaction
         fakeDatabase.put(ID.getAndIncrement(), transaction);
         return true;
     }
+
+    public void delete() {
+        fakeDatabase.clear();
+    }
+
+    public Map<Long, BankAccountTransaction> getAll() {
+        return fakeDatabase;
+    }
 }

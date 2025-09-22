@@ -5,6 +5,7 @@ import com.example.desafio.src.shared.errors.InvalidArgumentRequestError;
 import com.example.desafio.src.adapters.out.persistence.bankAccount.BankAccountTransactionRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -33,4 +34,12 @@ public class BankAccountTransactionController {
 
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
     }
+
+    @DeleteMapping("/transacao")
+    public ResponseEntity<Object> delete() {
+        BankAccountTransactionRepository transaction = new BankAccountTransactionRepository();
+        transaction.delete();
+        return ResponseEntity.status(HttpStatus.OK).body(null);
+    }
+
 }

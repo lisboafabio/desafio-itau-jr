@@ -4,4 +4,5 @@ import com.example.desafio.src.shared.dto.BankAccountTransactionDTO;
 
 public interface IBankAccountTransactionRepository {
     public boolean store(BankAccountTransactionDTO transactionData);
+    public void delete();
 }
