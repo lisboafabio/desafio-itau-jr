@@ -1,4 +1,4 @@
-# desafio itau jr
+# Desafio Itau JR
 
 # Docker
 para iniciar o projeto, siga as instruções abaixo:
