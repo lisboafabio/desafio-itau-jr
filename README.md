@@ -1,5 +1,5 @@
 # desafio itau jr
 
-# Health check endpoint
+# Documentação da API
+Acesse a [documentação da API](http://localhost:8080/swagger-ui/index.html) para consultar todos os endpoints disponiveis
 
-Use [health-check](http://localhost:8080/health-check) para acessar o endpoint de health check 
