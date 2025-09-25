@@ -3,6 +3,7 @@ package com.example.desafio;
 import com.example.desafio.src.adapters.out.persistence.bankAccount.BankAccountTransactionRepository;
 import com.example.desafio.src.shared.dto.BankAccountTransactionDTO;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.core.util.Json;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,14 +71,16 @@ public class BankAccountTest {
     @Test
     void failedToStoreBankAccountTransactionWithNegativeValue() throws Exception {
         BankAccountTransactionDTO transactionDTO = new BankAccountTransactionDTO();
-        transactionDTO.setValue(-1);
+        transactionDTO.setValue(-0.1);
         transactionDTO.setDate(OffsetDateTime.now().minusDays(1));
 
         mockMvc.perform(
                 post("/transacao")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(transactionDTO))
-        ).andExpect(status().isUnprocessableEntity());
+        )
+        .andExpect(status().isUnprocessableEntity())
+        .andExpect(jsonPath("$.value").value("O valor não pode ser negativo"));
     }
 
     @Test

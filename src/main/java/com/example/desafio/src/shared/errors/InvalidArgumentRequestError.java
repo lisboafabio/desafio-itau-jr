@@ -2,13 +2,24 @@ package com.example.desafio.src.shared.errors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.util.HashMap;
+import java.util.Map;
 
+@ControllerAdvice
 public class InvalidArgumentRequestError {
-    public static ResponseEntity<Object> returnResponse(String message, HttpStatus status) {
-        HashMap<String, String> response = new HashMap<>();
-        response.put("error", message);
-        return ResponseEntity.status(status).body(response);
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Object> handleValidationErrors(MethodArgumentNotValidException ex) {
+        Map<String, String> errors = new HashMap<>();
+
+        ex.getBindingResult().getFieldErrors().forEach(error ->
+                errors.put(error.getField(), error.getDefaultMessage())
+        );
+
+        return new ResponseEntity<>(errors, HttpStatus.UNPROCESSABLE_ENTITY);
     }
 }

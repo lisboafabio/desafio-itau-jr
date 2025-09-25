@@ -1,7 +1,6 @@
 package com.example.desafio.src.domain.entities;
 
 import java.time.OffsetDateTime;
-import java.util.concurrent.atomic.AtomicLong;
 
 public class BankAccountTransaction {
 

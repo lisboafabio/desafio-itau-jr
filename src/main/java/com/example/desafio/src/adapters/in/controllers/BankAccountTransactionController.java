@@ -1,7 +1,6 @@
 package com.example.desafio.src.adapters.in.controllers;
 
 import com.example.desafio.src.shared.dto.BankAccountTransactionDTO;
-import com.example.desafio.src.shared.errors.InvalidArgumentRequestError;
 import com.example.desafio.src.adapters.out.persistence.bankAccount.BankAccountTransactionRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -9,8 +8,10 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -33,7 +34,6 @@ public class BankAccountTransactionController {
                     schema =  @Schema(implementation = BankAccountTransactionDTO.class),
                     examples = {
                         @ExampleObject(
-//                                        name = ""
                             value = "{ \"valor\": 123.45, \"dataHora\": \"2025-09-23T16:30:45.123Z\" }"
                         )
                     }
@@ -71,24 +71,10 @@ public class BankAccountTransactionController {
 
     )
     @PostMapping("/transacao")
-    public ResponseEntity<Object> store(@RequestBody BankAccountTransactionDTO transactionData) {
-        if (transactionData.transactionOnFuture()) {
-            return InvalidArgumentRequestError.returnResponse(
-                    "A transação deve acontecer somente no passado",
-                    HttpStatus.UNPROCESSABLE_ENTITY
-            );
-        }
-
-        if (transactionData.negativeValue()) {
-            return InvalidArgumentRequestError.returnResponse(
-                    "A transação não pode conter valor negativo",
-                    HttpStatus.UNPROCESSABLE_ENTITY
-            );
-        }
-
+    public ResponseEntity<Object> store(@Validated @RequestBody BankAccountTransactionDTO transactionData) {
         repository.store(transactionData);
 
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
     @Operation(description = "Endpoint para deletar as transações")
@@ -100,7 +86,7 @@ public class BankAccountTransactionController {
     @DeleteMapping("/transacao")
     public ResponseEntity<Object> delete() {
         repository.delete();
-        return ResponseEntity.status(HttpStatus.OK).body(null);
+        return ResponseEntity.status(HttpStatus.OK).build();
     }
 
     @Operation(description = "Endpoint para trazer as estatisticas das transações no último minuto")
